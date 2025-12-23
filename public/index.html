@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>プロキシ閲覧履歴</title>
+</head>
+<body>
+  <h1>プロキシ閲覧履歴</h1>
+  <ul id="logs"></ul>
+
+  <script>
+    // ★ ここだけ自分のプロキシURLに変更
+    const API_URL = "https://あなたのプロキシURL/api/logs";
+
+    fetch(API_URL)
+      .then(res => res.json())
+      .then(data => {
+        const ul = document.getElementById("logs");
+        data.reverse().forEach(log => {
+          const li = document.createElement("li");
+          li.textContent =
+            log.time + " | " + log.ip + " | " + log.url;
+          ul.appendChild(li);
+        });
+      })
+      .catch(() => {
+        document.body.innerHTML += "<p>取得失敗</p>";
+      });
+  </script>
+</body>
+</html>
